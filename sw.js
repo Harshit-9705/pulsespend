@@ -1,10 +1,10 @@
-const CACHE_NAME = 'pulsespend-pwa-v2';
+const CACHE_NAME = 'pulsespend-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-192-v3.png',
+  './icon-512-v3.png'
 ];
 
 self.addEventListener('install', (event) => {

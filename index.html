@@ -2,13 +2,13 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#090B10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.json?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v3.png" />
+  <link rel="apple-touch-icon" href="icon-192-v3.png" />
   <title>PulseSpend — Smart Money Manager</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -36,12 +36,28 @@
     :root {
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
+    html, body {
+      touch-action: pan-x pan-y;
+      overscroll-behavior-y: none;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #090B10;
       color: #F3F4F6;
       -webkit-font-smoothing: antialiased;
       padding-bottom: env(safe-area-inset-bottom);
+    }
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+    @media (min-width: 768px) {
+      input, textarea, select {
+        font-size: 14px !important;
+      }
+      #expenseAmount {
+        font-size: 18px !important;
+      }
     }
     .card-flat {
       background-color: #11151E;
@@ -1600,13 +1616,18 @@
         });
       }
 
+      // Prevent pinch-to-zoom & gesture zoom on mobile devices
+      document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+
       populateCategoryFilter();
       loadState();
       document.getElementById('expenseDate').value = getTodayISO();
       bindEvents();
       renderAll();
 
-      // PWA Service Worker & Install Button
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
