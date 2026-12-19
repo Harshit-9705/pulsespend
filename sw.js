@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulsespend-pwa-v4';
+const CACHE_NAME = 'pulsespend-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
