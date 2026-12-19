@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090D16" />
+  <meta name="theme-color" content="#090B10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="manifest.json" />
@@ -23,390 +23,471 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            obsidian: '#090D16',
-            surface: '#111827',
-            surfaceHover: '#1A2234',
-            borderDark: '#1F2937'
+            obsidian: '#090B10',
+            surface: '#11151E',
+            surfaceElev: '#171C28',
+            line: '#222938'
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #090D16;
+      background-color: #090B10;
       color: #F3F4F6;
       -webkit-font-smoothing: antialiased;
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(15, 21, 35, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.45);
+    .card-flat {
+      background-color: #11151E;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.25s var(--ease-out-expo), transform 0.25s var(--ease-out-expo), background-color 0.25s ease;
     }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #0B101B; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #28354D; border-radius: 9999px; }
+    .card-flat:hover {
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+    .btn-primary {
+      background-color: #F8FAFC;
+      color: #090B10;
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #E2E8F0;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-accent {
+      background-color: #10B981;
+      color: #04130E;
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: #34D399;
+    }
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+    .input-minimal {
+      background-color: #0C0F17;
+      border: 1px solid #222938;
+      color: #F8FAFC;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .input-minimal:focus {
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+      background-color: #0E121B;
+      outline: none;
+    }
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: invert(0.8);
       cursor: pointer;
     }
+    .tab-btn {
+      transition: background-color 0.22s var(--ease-out-expo), color 0.22s ease, border-color 0.22s ease;
+    }
     .tab-btn.active {
-      background-color: rgba(99, 102, 241, 0.18);
-      color: #A5B4FC;
-      border-color: rgba(99, 102, 241, 0.4);
+      background-color: #1B2230;
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .mobile-tab {
+      transition: color 0.2s ease, background-color 0.2s var(--ease-out-expo), transform 0.15s ease;
+    }
+    .mobile-tab:active {
+      transform: scale(0.94);
     }
     .mobile-tab.active {
-      color: #818CF8;
-      background-color: rgba(99, 102, 241, 0.12);
+      color: #10B981;
+      background-color: rgba(16, 185, 129, 0.1);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0B0E15; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #263042; border-radius: 9999px; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    .view-enter {
+      animation: viewEnter 0.32s var(--ease-out-expo) both;
+    }
+
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .row-enter {
+      animation: rowEnter 0.28s var(--ease-out-expo) both;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.22s var(--ease-out-expo) both;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .ai-pulse {
+      animation: pulseSoft 1.2s ease-in-out infinite;
+    }
+
+    .bar-fill {
+      transition: width 0.65s var(--ease-out-expo);
+    }
   </style>
 </head>
-<body class="min-h-screen bg-obsidian text-slate-100 pb-24 md:pb-8 selection:bg-indigo-500/30">
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-obsidian/90 backdrop-blur-md">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="flex h-14 sm:h-16 items-center justify-between gap-2">
-        <!-- Brand -->
+<body class="min-h-screen bg-obsidian text-slate-100 pb-24 md:pb-10 selection:bg-emerald-500/25 selection:text-emerald-200">
+  <!-- Minimal Top Header -->
+  <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-obsidian/92 backdrop-blur-md">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="flex h-15 py-2.5 items-center justify-between gap-2">
+        <!-- Minimal Flat Geometric Logo (Zero Gradients) -->
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white shadow-lg shadow-indigo-500/20">
-            <i data-lucide="wallet" class="h-4 w-4 sm:h-5 sm:w-5"></i>
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-surfaceElev border border-white/10" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="13" width="3.5" height="7" rx="1.2" fill="#475569" />
+              <rect x="9.25" y="8" width="3.5" height="12" rx="1.2" fill="#E2E8F0" />
+              <rect x="15.5" y="4" width="3.5" height="16" rx="1.2" fill="#10B981" />
+              <circle cx="20.2" cy="5.2" r="1.6" fill="#F8FAFC" />
+            </svg>
           </div>
           <div>
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none">PulseSpend</h1>
-            <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Smart Money Manager</p>
+            <h1 class="text-sm sm:text-[15px] font-semibold tracking-tight text-white leading-none">PulseSpend</h1>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-none">Smart Money Manager</p>
           </div>
         </div>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-1 rounded-xl bg-slate-900/90 p-1 border border-white/5" aria-label="Main navigation">
-          <button type="button" data-tab="dashboard" class="tab-btn active flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
-            <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
-            <span>Dashboard</span>
+        <nav class="hidden md:flex items-center gap-1 rounded-xl bg-surface p-1 border border-white/[0.06]" aria-label="Main navigation">
+          <button type="button" data-tab="dashboard" class="tab-btn active flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">
+            <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
+            <span>Overview</span>
           </button>
-          <button type="button" data-tab="reports" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
-            <i data-lucide="pie-chart" class="h-4 w-4"></i>
-            <span>Reports</span>
+          <button type="button" data-tab="reports" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            <span>AI Report</span>
           </button>
-          <button type="button" data-tab="transactions" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
-            <i data-lucide="list" class="h-4 w-4"></i>
+          <button type="button" data-tab="transactions" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">
+            <i data-lucide="clock" class="h-3.5 w-3.5"></i>
             <span>History</span>
           </button>
         </nav>
 
         <!-- Right Controls -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
-                    <button type="button" id="installPwaBtn" class="hidden inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/30 transition">
+        <div class="flex items-center gap-1.5">
+                    <button type="button" id="installPwaBtn" class="hidden inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-1.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/25 transition">
             <i data-lucide="smartphone" class="h-3.5 w-3.5"></i>
             <span>Install</span>
           </button>
-          <select id="currencySelect" aria-label="Currency" class="rounded-lg border border-white/10 bg-slate-900 px-2 py-1.5 text-xs font-medium text-slate-200 outline-none focus:border-indigo-500">
+          <select id="currencySelect" aria-label="Currency" class="rounded-lg border border-white/10 bg-surface px-2 py-1.5 text-xs font-medium text-slate-200 outline-none focus:border-emerald-500 transition">
             <option value="INR">₹ INR</option>
             <option value="USD">$ USD</option>
             <option value="EUR">€ EUR</option>
             <option value="GBP">£ GBP</option>
           </select>
-          <button type="button" id="openBudgetModalBtn" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800">
+          <button type="button" id="openBudgetModalBtn" title="Monthly Budget" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-surface px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:border-white/20 transition">
             <i data-lucide="target" class="h-3.5 w-3.5 text-emerald-400"></i>
             <span class="hidden sm:inline">Budget</span>
           </button>
-          <button type="button" id="exportJsonBtn" title="Save JSON File" class="inline-flex items-center gap-1 rounded-lg border border-indigo-500/30 bg-indigo-500/15 px-2.5 py-1.5 text-xs font-medium text-indigo-300 transition hover:bg-indigo-500/25">
-            <i data-lucide="file-json" class="h-3.5 w-3.5"></i>
-            <span class="hidden sm:inline">Save JSON</span>
+          <button type="button" id="exportJsonBtn" title="Save JSON Backup" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-surface px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:border-white/20 transition">
+            <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">JSON</span>
           </button>
           <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
-          <button type="button" id="importJsonBtn" title="Load JSON File" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800">
+          <button type="button" id="importJsonBtn" title="Load JSON Backup" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-surface px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:border-white/20 transition">
             <i data-lucide="upload" class="h-3.5 w-3.5"></i>
-            <span class="hidden lg:inline">Load JSON</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 sm:px-6 py-5 space-y-5">
-    <!-- Top Filter Bar -->
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 py-5 space-y-5">
+    <!-- Top Section Title & Period Selector -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h2 id="viewTitle" class="text-lg sm:text-xl font-bold text-white tracking-tight">Spending Overview</h2>
-        <p id="viewSubtitle" class="text-xs text-slate-400 mt-0.5">Clean slate — add expenses and save or load as JSON anytime.</p>
+        <h2 id="viewTitle" class="text-lg sm:text-xl font-semibold text-white tracking-tight">Overview</h2>
+        <p id="viewSubtitle" class="text-xs text-slate-400 mt-0.5">Just enter amount, date, and what you spent on — AI handles the rest.</p>
       </div>
-      <div class="grid grid-cols-4 sm:inline-flex items-center rounded-xl bg-slate-900 p-1 border border-white/10" id="periodFilterGroup">
+      <div class="grid grid-cols-4 sm:inline-flex items-center rounded-xl bg-surface p-1 border border-white/[0.07]" id="periodFilterGroup">
         <button type="button" data-period="all" class="period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:text-white">All</button>
-        <button type="button" data-period="month" class="period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium bg-indigo-600 text-white shadow-sm transition">Month</button>
+        <button type="button" data-period="month" class="period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white text-obsidian shadow-sm transition">Month</button>
         <button type="button" data-period="30d" class="period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:text-white">30D</button>
         <button type="button" data-period="7d" class="period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:text-white">7D</button>
       </div>
     </div>
 
-    <!-- KPI Cards Row -->
-    <section id="kpiSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Key financial metrics">
-      <div class="glass-card rounded-2xl p-4">
+    <!-- Compact KPI Row -->
+    <section id="kpiSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Spending metrics">
+      <div class="card-flat rounded-2xl p-4">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Spent</span>
-          <i data-lucide="trending-up" class="h-4 w-4 text-indigo-400"></i>
+          <span class="text-[11px] font-medium text-slate-400">Total Spent</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-slate-500"></i>
         </div>
-        <div id="kpiTotalSpent" class="mt-2 text-xl sm:text-2xl font-bold text-white tracking-tight truncate">₹0</div>
-        <p id="kpiTotalMeta" class="mt-1 text-[11px] text-slate-400">0 recorded</p>
+        <div id="kpiTotalSpent" class="mt-2 text-xl sm:text-2xl font-semibold text-white tracking-tight truncate">₹0</div>
+        <p id="kpiTotalMeta" class="mt-1 text-[11px] text-slate-500">0 entries</p>
       </div>
 
-      <div class="glass-card rounded-2xl p-4">
+      <div class="card-flat rounded-2xl p-4">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Budget Left</span>
-          <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+          <span class="text-[11px] font-medium text-slate-400">Budget Left</span>
+          <i data-lucide="shield" class="h-3.5 w-3.5 text-emerald-400"></i>
         </div>
-        <div class="mt-2 flex items-baseline justify-between gap-1">
-          <span id="kpiBudgetRemaining" class="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">₹25,000</span>
+        <div id="kpiBudgetRemaining" class="mt-2 text-xl sm:text-2xl font-semibold text-white tracking-tight truncate">₹25,000</div>
+        <div class="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="kpiBudgetBar" class="bar-fill h-full rounded-full bg-emerald-500" style="width: 0%"></div>
         </div>
-        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-          <div id="kpiBudgetBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <p id="kpiBudgetPct" class="mt-1 text-[11px] text-emerald-400">0% of ₹25,000</p>
+        <p id="kpiBudgetPct" class="mt-1 text-[11px] text-slate-400">0% used</p>
       </div>
 
-      <div class="glass-card rounded-2xl p-4">
+      <div class="card-flat rounded-2xl p-4">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Top Category</span>
-          <i data-lucide="flame" class="h-4 w-4 text-amber-400"></i>
+          <span class="text-[11px] font-medium text-slate-400">Top Category</span>
+          <i data-lucide="layers" class="h-3.5 w-3.5 text-slate-500"></i>
         </div>
-        <div id="kpiTopCategory" class="mt-2 text-base sm:text-lg font-bold text-white truncate">—</div>
-        <p id="kpiTopCategoryMeta" class="mt-1 text-[11px] text-slate-400 truncate">No expenses yet</p>
+        <div id="kpiTopCategory" class="mt-2 text-base sm:text-lg font-semibold text-white truncate">—</div>
+        <p id="kpiTopCategoryMeta" class="mt-1 text-[11px] text-slate-500 truncate">Auto-detected by AI</p>
       </div>
 
-      <div class="glass-card rounded-2xl p-4">
+      <div class="card-flat rounded-2xl p-4">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Avg. Expense</span>
-          <i data-lucide="calculator" class="h-4 w-4 text-cyan-400"></i>
+          <span class="text-[11px] font-medium text-slate-400">Daily Avg</span>
+          <i data-lucide="activity" class="h-3.5 w-3.5 text-slate-500"></i>
         </div>
-        <div id="kpiAvgExpense" class="mt-2 text-xl sm:text-2xl font-bold text-white tracking-tight truncate">₹0</div>
-        <p id="kpiHighestMeta" class="mt-1 text-[11px] text-slate-400 truncate">Max: ₹0</p>
+        <div id="kpiDailyAvg" class="mt-2 text-xl sm:text-2xl font-semibold text-white tracking-tight truncate">₹0</div>
+        <p id="kpiHighestMeta" class="mt-1 text-[11px] text-slate-500 truncate">Highest: ₹0</p>
       </div>
     </section>
 
-    <!-- VIEW 1: DASHBOARD & MOBILE ADD -->
-    <section id="view-dashboard" class="space-y-5 animate-fade-in">
+    <!-- VIEW 1: OVERVIEW & ULTRA-SIMPLE 3-FIELD ADD -->
+    <section id="view-dashboard" class="space-y-5 view-enter">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <!-- Add / Edit Expense Form -->
-        <div id="addFormCard" class="md:col-span-5 glass-card rounded-2xl p-5 hidden md:block">
+        <!-- Minimal 3-Field Add Expense Form -->
+        <div id="addFormCard" class="md:col-span-5 card-flat rounded-2xl p-5 hidden md:block">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
-              <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400">
-                <i data-lucide="plus-circle" class="h-4 w-4"></i>
-              </div>
-              <h3 id="formHeading" class="text-base font-semibold text-white">Add New Expense</h3>
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+              </span>
+              <h3 id="formHeading" class="text-sm font-semibold text-white">Quick Add Expense</h3>
             </div>
-            <button type="button" id="cancelEditBtn" class="hidden text-xs font-medium text-slate-400 hover:text-white transition">Cancel Edit</button>
+            <button type="button" id="cancelEditBtn" class="hidden text-xs text-slate-400 hover:text-white transition">Cancel</button>
           </div>
 
-          <form id="expenseForm" class="space-y-3.5">
+          <form id="expenseForm" class="space-y-4">
             <input type="hidden" id="editExpenseId" value="" />
 
+            <!-- Field 1: Amount -->
             <div>
-              <label for="expenseName" class="block text-xs font-medium text-slate-300 mb-1">Expense Name <span class="text-rose-400">*</span></label>
-              <input type="text" id="expenseName" required maxlength="80" placeholder="e.g., Groceries, Coffee, Electricity Bill" class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3.5 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" />
+              <label for="expenseAmount" class="block text-xs font-medium text-slate-400 mb-1.5">Amount (<span id="formCurrencySymbol">₹</span>)</label>
+              <input
+                type="number"
+                inputmode="decimal"
+                id="expenseAmount"
+                required
+                min="0.01"
+                step="0.01"
+                placeholder="0.00"
+                class="input-minimal w-full rounded-xl px-4 py-3 text-lg font-semibold placeholder-slate-600"
+              />
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="expenseAmount" class="block text-xs font-medium text-slate-300 mb-1">Amount (<span id="formCurrencySymbol">₹</span>) <span class="text-rose-400">*</span></label>
-                <input type="number" inputmode="decimal" id="expenseAmount" required min="0.01" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3.5 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" />
-              </div>
-              <div>
-                <label for="expenseDate" class="block text-xs font-medium text-slate-300 mb-1">Date <span class="text-rose-400">*</span></label>
-                <input type="date" id="expenseDate" required class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3 py-3 text-sm text-white outline-none transition focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="expenseCategory" class="block text-xs font-medium text-slate-300 mb-1">Category</label>
-                <select id="expenseCategory" class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3 py-3 text-sm text-white outline-none transition focus:border-indigo-500">
-                  <option value="Food & Dining">Food &amp; Dining</option>
-                  <option value="Housing & Rent">Housing &amp; Rent</option>
-                  <option value="Groceries">Groceries</option>
-                  <option value="Transport">Transport</option>
-                  <option value="Utilities & Bills">Utilities &amp; Bills</option>
-                  <option value="Shopping">Shopping</option>
-                  <option value="Entertainment">Entertainment</option>
-                  <option value="Health">Health</option>
-                  <option value="Subscriptions">Subscriptions</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label for="expensePayment" class="block text-xs font-medium text-slate-300 mb-1">Payment</label>
-                <select id="expensePayment" class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3 py-3 text-sm text-white outline-none transition focus:border-indigo-500">
-                  <option value="UPI">UPI</option>
-                  <option value="Credit Card">Credit Card</option>
-                  <option value="Debit Card">Debit Card</option>
-                  <option value="Cash">Cash</option>
-                  <option value="Bank Transfer">Bank Transfer</option>
-                </select>
-              </div>
-            </div>
-
+            <!-- Field 2: Date -->
             <div>
-              <label for="expenseNote" class="block text-xs font-medium text-slate-300 mb-1">Note <span class="text-slate-500">(optional)</span></label>
-              <input type="text" id="expenseNote" maxlength="120" placeholder="Add merchant or detail..." class="w-full rounded-xl border border-white/10 bg-slate-900/90 px-3.5 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-500" />
+              <label for="expenseDate" class="block text-xs font-medium text-slate-400 mb-1.5">Date</label>
+              <input
+                type="date"
+                id="expenseDate"
+                required
+                class="input-minimal w-full rounded-xl px-3.5 py-2.5 text-sm"
+              />
             </div>
 
-            <button type="submit" id="submitExpenseBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:from-indigo-500 hover:to-indigo-400 active:scale-[0.99]">
-              <i data-lucide="plus" class="h-4 w-4"></i>
+            <!-- Field 3: Free-Text Box -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="expenseText" class="text-xs font-medium text-slate-400">What was this expense for?</label>
+                <span id="liveCategoryPreview" class="text-[11px] font-medium text-emerald-400 opacity-0 transition-opacity duration-200">AI: —</span>
+              </div>
+              <textarea
+                id="expenseText"
+                rows="3"
+                required
+                maxlength="180"
+                placeholder="e.g., Swiggy dinner with friends, Uber to office, Jio recharge, Rent..."
+                class="input-minimal w-full rounded-xl px-3.5 py-2.5 text-sm placeholder-slate-600 resize-none"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="submitExpenseBtn" class="btn-primary w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold">
+              <i data-lucide="check" class="h-4 w-4"></i>
               <span id="submitBtnText">Add Expense</span>
             </button>
           </form>
         </div>
 
-        <!-- Where Your Money Goes -->
-        <div id="dashboardBreakdownCard" class="md:col-span-7 glass-card rounded-2xl p-5 flex flex-col">
+        <!-- Where Your Money Goes (Auto-Categorized by AI) -->
+        <div id="dashboardBreakdownCard" class="md:col-span-7 card-flat rounded-2xl p-5 flex flex-col">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-base font-semibold text-white">Where Your Money Goes</h3>
-              <p class="text-xs text-slate-400">Category distribution for the selected period</p>
+              <h3 class="text-sm font-semibold text-white">Where Your Money Goes</h3>
+              <p class="text-xs text-slate-500">Auto-categorized from your expense notes</p>
             </div>
-            <button type="button" id="goToReportsBtn" class="inline-flex items-center gap-1 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition">
-              <span>Full Report</span>
-              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            <button type="button" id="goToReportsBtn" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-1 text-xs font-medium text-emerald-400 hover:bg-emerald-500/20 transition">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>AI Report</span>
             </button>
           </div>
 
-          <div id="dashboardChartGrid" class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center flex-1">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center flex-1">
             <div class="sm:col-span-6 relative h-52 flex items-center justify-center">
               <canvas id="dashboardDoughnutChart"></canvas>
               <div id="dashboardChartEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-                <i data-lucide="pie-chart" class="h-10 w-10 text-slate-600 mb-2"></i>
-                <p class="text-sm font-medium text-slate-300">No expenses yet</p>
-                <p class="text-xs text-slate-500 mt-0.5">Add your first expense to see your breakdown.</p>
-                <button type="button" id="mobileQuickAddBtn" class="mt-3 md:hidden rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-600/25">
-                  + Add First Expense
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-surfaceElev border border-white/[0.07] text-slate-500 mb-2.5">
+                  <i data-lucide="pie-chart" class="h-5 w-5"></i>
+                </div>
+                <p class="text-sm font-medium text-slate-300">Clean slate</p>
+                <p class="text-xs text-slate-500 mt-0.5 max-w-[200px]">Add an amount, date &amp; short note — AI categorizes it automatically.</p>
+                <button type="button" id="mobileQuickAddBtn" class="btn-accent mt-3.5 md:hidden rounded-xl px-4 py-2 text-xs font-semibold">
+                  + Add Expense
                 </button>
               </div>
             </div>
-            <div class="sm:col-span-6 space-y-2.5 max-h-56 overflow-y-auto custom-scrollbar pr-1" id="dashboardCategoryBars">
-              <!-- Populated dynamically -->
-            </div>
+            <div class="sm:col-span-6 space-y-3 max-h-56 overflow-y-auto custom-scrollbar pr-1" id="dashboardCategoryBars"></div>
           </div>
         </div>
       </div>
 
-      <!-- Recent Expenses -->
-      <div id="recentExpensesCard" class="glass-card rounded-2xl p-5">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-base font-semibold text-white">Recent Expenses</h3>
-            <p class="text-xs text-slate-400">Latest recorded entries</p>
-          </div>
-          <button type="button" id="goToHistoryBtn" class="inline-flex items-center gap-1 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition">
-            <span>View All</span>
-            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-          </button>
+      <!-- Recent Entries -->
+      <div id="recentExpensesCard" class="card-flat rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-white">Recent Expenses</h3>
+          <button type="button" id="goToHistoryBtn" class="text-xs font-medium text-slate-400 hover:text-white transition">View all</button>
         </div>
-        <div id="recentExpensesList" class="divide-y divide-white/5"></div>
+        <div id="recentExpensesList" class="divide-y divide-white/[0.06]"></div>
       </div>
     </section>
 
-    <!-- VIEW 2: REPORTS -->
-    <section id="view-reports" class="hidden space-y-5 animate-fade-in">
+    <!-- VIEW 2: FREE AI REPORT -->
+    <section id="view-reports" class="hidden space-y-5 view-enter">
+      <!-- AI Summary Banner Card -->
+      <div class="card-flat rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400">
+              <i data-lucide="sparkles" class="h-4 w-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-white">Free AI Spending Report</h3>
+              <p id="aiEngineLabel" class="text-[11px] text-slate-400">Smart On-Device AI • 100% Free &amp; Private</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="openAiKeyModalBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-surfaceElev px-3 py-2 text-xs font-medium text-slate-300 hover:text-white transition">
+              <i data-lucide="sliders" class="h-3.5 w-3.5"></i>
+              <span>AI Mode</span>
+            </button>
+            <button type="button" id="generateAiReportBtn" class="btn-accent inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold">
+              <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+              <span>Generate Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Loading State -->
+        <div id="aiLoadingState" class="hidden py-6 space-y-2.5">
+          <div class="flex items-center gap-2 text-xs text-emerald-400">
+            <i data-lucide="sparkles" class="h-4 w-4 ai-pulse"></i>
+            <span>Analyzing your expenses and patterns...</span>
+          </div>
+          <div class="h-2.5 w-3/4 rounded-full bg-slate-800 ai-pulse"></div>
+          <div class="h-2.5 w-1/2 rounded-full bg-slate-800 ai-pulse"></div>
+        </div>
+
+        <!-- AI Output Content -->
+        <div id="aiReportOutput" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
-          <h3 class="text-base font-semibold text-white">Spending Trend</h3>
-          <p class="text-xs text-slate-400 mb-4">Daily outflow across the selected period</p>
-          <div class="relative h-64">
+        <div class="lg:col-span-7 card-flat rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white">Daily Spending Trend</h3>
+          <p class="text-xs text-slate-500 mb-4">Outflow grouped by date</p>
+          <div class="relative h-60">
             <canvas id="trendBarChart"></canvas>
-            <div id="trendChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-xs">
-              Add expenses to see your daily trend.
+            <div id="trendChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-500">
+              Add expenses to see your trend chart.
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5">
-          <h3 class="text-base font-semibold text-white">Category Share</h3>
-          <p class="text-xs text-slate-400 mb-4">Percentage breakdown by category</p>
-          <div class="relative h-64">
+        <div class="lg:col-span-5 card-flat rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white">AI Category Share</h3>
+          <p class="text-xs text-slate-500 mb-4">Where every rupee goes</p>
+          <div class="relative h-60">
             <canvas id="reportCategoryChart"></canvas>
-            <div id="reportCatChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-xs">
-              No category data yet.
+            <div id="reportCatChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-500">
+              No expenses recorded yet.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Detailed Category Table -->
-      <div class="glass-card rounded-2xl p-5">
+      <!-- Detailed Category Breakdown & Export -->
+      <div class="card-flat rounded-2xl p-5">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div>
-            <h3 class="text-base font-semibold text-white">Detailed Category Report</h3>
-            <p class="text-xs text-slate-400">Totals, counts, and share per category</p>
+            <h3 class="text-sm font-semibold text-white">Category Breakdown</h3>
+            <p class="text-xs text-slate-500">Auto-grouped from your expense text</p>
           </div>
-          <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-300 hover:bg-indigo-500/25">
+          <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-surfaceElev px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-white/20 transition">
             <i data-lucide="download" class="h-3.5 w-3.5"></i>
-            <span>Export CSV</span>
+            <span>CSV</span>
           </button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-white/10 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <tr class="border-b border-white/[0.08] text-[11px] font-medium uppercase tracking-wider text-slate-500">
                 <th class="py-2.5 pr-3">Category</th>
-                <th class="py-2.5 px-3 text-right">Count</th>
+                <th class="py-2.5 px-3 text-right">Items</th>
                 <th class="py-2.5 px-3 text-right">Total</th>
                 <th class="py-2.5 pl-3 w-36">Share</th>
               </tr>
             </thead>
-            <tbody id="categoryReportTableBody" class="divide-y divide-white/5 text-sm"></tbody>
+            <tbody id="categoryReportTableBody" class="divide-y divide-white/[0.05] text-sm"></tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- Payment Methods & Top 5 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="glass-card rounded-2xl p-5">
-          <h3 class="text-base font-semibold text-white mb-1">Payment Method Breakdown</h3>
-          <p class="text-xs text-slate-400 mb-4">UPI, cards, cash, and bank transfers</p>
-          <div class="relative h-52 mb-3">
-            <canvas id="paymentMethodChart"></canvas>
-            <div id="paymentChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-xs">
-              No payment data yet.
-            </div>
-          </div>
-          <div id="paymentMethodList" class="space-y-2 text-xs"></div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-5">
-          <h3 class="text-base font-semibold text-white mb-1">Top 5 Largest Expenses</h3>
-          <p class="text-xs text-slate-400 mb-4">Biggest single outflows in this period</p>
-          <div id="topExpensesList" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
     <!-- VIEW 3: HISTORY -->
-    <section id="view-transactions" class="hidden space-y-5 animate-fade-in">
-      <div class="glass-card rounded-2xl p-5">
+    <section id="view-transactions" class="hidden space-y-5 view-enter">
+      <div class="card-flat rounded-2xl p-5">
         <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
           <div class="relative flex-1">
-            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"></i>
-            <input type="text" id="searchInput" placeholder="Search expense name or note..." class="w-full rounded-xl border border-white/10 bg-slate-900/90 pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500" />
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500"></i>
+            <input type="text" id="searchInput" placeholder="Search expense description or category..." class="input-minimal w-full rounded-xl pl-10 pr-3 py-2.5 text-sm placeholder-slate-600" />
           </div>
-          <div class="grid grid-cols-3 sm:flex gap-2">
-            <select id="filterCategory" aria-label="Filter by category" class="rounded-xl border border-white/10 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-200 outline-none">
-              <option value="all">All Cats</option>
+          <div class="grid grid-cols-2 sm:flex gap-2">
+            <select id="filterCategory" aria-label="Filter category" class="input-minimal rounded-xl px-3 py-2 text-xs font-medium text-slate-200">
+              <option value="all">All Categories</option>
             </select>
-            <select id="filterPayment" aria-label="Filter by payment" class="rounded-xl border border-white/10 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-200 outline-none">
-              <option value="all">All Pay</option>
-              <option value="UPI">UPI</option>
-              <option value="Credit Card">Credit Card</option>
-              <option value="Debit Card">Debit Card</option>
-              <option value="Cash">Cash</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-            </select>
-            <select id="sortExpenses" aria-label="Sort expenses" class="rounded-xl border border-white/10 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-200 outline-none">
+            <select id="sortExpenses" aria-label="Sort expenses" class="input-minimal rounded-xl px-3 py-2 text-xs font-medium text-slate-200">
               <option value="date-desc">Newest</option>
               <option value="date-asc">Oldest</option>
               <option value="amount-desc">Highest</option>
@@ -415,75 +496,96 @@
           </div>
         </div>
 
-        <div id="transactionsList" class="divide-y divide-white/5"></div>
+        <div id="transactionsList" class="divide-y divide-white/[0.06]"></div>
 
-        <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
           <span id="transactionsCountLabel">0 expenses</span>
-          <button type="button" id="openClearModalBtn" class="text-rose-400 hover:text-rose-300 transition">Clear All Expenses</button>
+          <button type="button" id="openClearModalBtn" class="text-rose-400 hover:text-rose-300 transition">Clear All</button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Fixed Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-obsidian/95 backdrop-blur-lg px-2 py-2" aria-label="Mobile navigation">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/[0.08] bg-obsidian/95 backdrop-blur-lg px-2 py-2" aria-label="Mobile navigation">
     <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button type="button" data-mobile-tab="dashboard" class="mobile-tab active flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400 transition">
-        <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+      <button type="button" data-mobile-tab="dashboard" class="mobile-tab active flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400">
+        <i data-lucide="layout-grid" class="h-5 w-5"></i>
         <span>Home</span>
       </button>
-      <button type="button" data-mobile-tab="add" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400 transition">
+      <button type="button" data-mobile-tab="add" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400">
         <i data-lucide="plus-circle" class="h-5 w-5"></i>
         <span>Add</span>
       </button>
-      <button type="button" data-mobile-tab="reports" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400 transition">
-        <i data-lucide="pie-chart" class="h-5 w-5"></i>
-        <span>Reports</span>
+      <button type="button" data-mobile-tab="reports" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400">
+        <i data-lucide="sparkles" class="h-5 w-5"></i>
+        <span>AI Report</span>
       </button>
-      <button type="button" data-mobile-tab="transactions" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400 transition">
-        <i data-lucide="list" class="h-5 w-5"></i>
+      <button type="button" data-mobile-tab="transactions" class="mobile-tab flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-slate-400">
+        <i data-lucide="clock" class="h-5 w-5"></i>
         <span>History</span>
       </button>
     </div>
   </nav>
 
-  <!-- Set Budget Modal -->
-  <div id="budgetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-sm rounded-2xl p-6 animate-fade-in">
+  <!-- Budget Modal -->
+  <div id="budgetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="card-flat modal-pop w-full max-w-sm rounded-2xl p-6">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-semibold text-white">Set Monthly Budget</h3>
-        <button type="button" id="closeBudgetModalBtn" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition">
-          <i data-lucide="x" class="h-4 w-4"></i>
-        </button>
+        <h3 class="text-sm font-semibold text-white">Set Monthly Budget</h3>
+        <button type="button" id="closeBudgetModalBtn" class="text-slate-400 hover:text-white"><i data-lucide="x" class="h-4 w-4"></i></button>
       </div>
       <form id="budgetForm" class="space-y-4">
         <div>
-          <label for="budgetInput" class="block text-xs font-medium text-slate-300 mb-1.5">Monthly Spending Limit (<span id="budgetCurrencySymbol">₹</span>)</label>
-          <input type="number" id="budgetInput" required min="1" step="1" class="w-full rounded-xl border border-white/10 bg-slate-900 px-3.5 py-2.5 text-sm text-white outline-none focus:border-indigo-500" />
+          <label for="budgetInput" class="block text-xs text-slate-400 mb-1.5">Monthly Limit (<span id="budgetCurrencySymbol">₹</span>)</label>
+          <input type="number" id="budgetInput" required min="1" step="1" class="input-minimal w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
         </div>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" id="cancelBudgetBtn" class="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 transition">Cancel</button>
-          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 transition">Save Budget</button>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelBudgetBtn" class="rounded-xl border border-white/10 bg-surfaceElev px-4 py-2 text-xs text-slate-300 hover:text-white transition">Cancel</button>
+          <button type="submit" class="btn-primary rounded-xl px-4 py-2 text-xs font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Free AI Mode Modal (Built-in Free AI + Optional Free Gemini API Key) -->
+  <div id="aiKeyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="card-flat modal-pop w-full max-w-sm rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Free AI Report Engine</h3>
+        <button type="button" id="closeAiKeyModalBtn" class="text-slate-400 hover:text-white"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        PulseSpend uses a <strong class="text-slate-200">100% free built-in AI analyzer</strong> by default (works offline, zero setup). Optionally, paste a free <strong class="text-slate-200">Google AI Studio (Gemini)</strong> key below for live LLM narrative reports.
+      </p>
+      <form id="aiKeyForm" class="space-y-3">
+        <div>
+          <label for="geminiKeyInput" class="block text-xs text-slate-400 mb-1">Optional Free Gemini API Key</label>
+          <input type="password" id="geminiKeyInput" placeholder="Leave blank to use Built-in Free AI" class="input-minimal w-full rounded-xl px-3.5 py-2.5 text-xs" />
+        </div>
+        <div class="flex justify-between items-center pt-1">
+          <button type="button" id="clearAiKeyBtn" class="text-xs text-slate-400 hover:text-rose-400 transition">Use Built-in Free AI</button>
+          <button type="submit" class="btn-accent rounded-xl px-4 py-2 text-xs font-semibold">Save Mode</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Clear All Modal -->
-  <div id="clearModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-sm rounded-2xl p-6 animate-fade-in">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
-          <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+  <div id="clearModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="card-flat modal-pop w-full max-w-sm rounded-2xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+          <i data-lucide="trash-2" class="h-4 w-4"></i>
         </div>
         <div>
-          <h3 class="text-base font-semibold text-white">Clear All Expenses?</h3>
-          <p class="text-xs text-slate-400 mt-0.5">This removes every recorded expense.</p>
+          <h3 class="text-sm font-semibold text-white">Clear All Expenses?</h3>
+          <p class="text-xs text-slate-400 mt-0.5">All saved expenses will be removed.</p>
         </div>
       </div>
-      <div class="flex items-center justify-end gap-2 mt-5">
-        <button type="button" id="cancelClearBtn" class="rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 transition">Cancel</button>
-        <button type="button" id="confirmClearBtn" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 transition">Yes, Clear All</button>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelClearBtn" class="rounded-xl border border-white/10 bg-surfaceElev px-4 py-2 text-xs text-slate-300">Cancel</button>
+        <button type="button" id="confirmClearBtn" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 transition">Clear All</button>
       </div>
     </div>
   </div>
@@ -495,8 +597,8 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'pulsespend_clean_expenses_v2';
-      const SETTINGS_KEY = 'pulsespend_clean_settings_v2';
+      const STORAGE_KEY = 'pulsespend_minimal_v3';
+      const SETTINGS_KEY = 'pulsespend_minimal_settings_v3';
 
       const CURRENCIES = {
         INR: { symbol: '₹', locale: 'en-IN' },
@@ -506,25 +608,50 @@
       };
 
       const CATEGORY_META = {
-        'Food & Dining':    { color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.15)', icon: 'utensils' },
-        'Housing & Rent':   { color: '#6366F1', bg: 'rgba(99, 102, 241, 0.15)', icon: 'home' },
-        'Groceries':        { color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)', icon: 'shopping-basket' },
-        'Transport':        { color: '#06B6D4', bg: 'rgba(6, 182, 212, 0.15)',  icon: 'car' },
-        'Utilities & Bills':{ color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.15)', icon: 'zap' },
-        'Shopping':         { color: '#EC4899', bg: 'rgba(236, 72, 153, 0.15)', icon: 'shopping-bag' },
-        'Entertainment':    { color: '#A855F7', bg: 'rgba(168, 85, 247, 0.15)', icon: 'film' },
-        'Health':           { color: '#EF4444', bg: 'rgba(239, 68, 68, 0.15)',  icon: 'heart-pulse' },
-        'Subscriptions':    { color: '#14B8A6', bg: 'rgba(20, 184, 166, 0.15)', icon: 'repeat' },
-        'Other':            { color: '#94A3B8', bg: 'rgba(148, 163, 184, 0.15)', icon: 'tag' }
+        'Food & Dining':     { color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.14)', icon: 'utensils' },
+        'Groceries':         { color: '#10B981', bg: 'rgba(16, 185, 129, 0.14)', icon: 'shopping-basket' },
+        'Transport':         { color: '#38BDF8', bg: 'rgba(56, 189, 248, 0.14)', icon: 'car' },
+        'Bills & Utilities': { color: '#60A5FA', bg: 'rgba(96, 165, 250, 0.14)', icon: 'zap' },
+        'Housing & Rent':    { color: '#818CF8', bg: 'rgba(129, 140, 248, 0.14)', icon: 'home' },
+        'Shopping':          { color: '#F472B6', bg: 'rgba(244, 114, 182, 0.14)', icon: 'shopping-bag' },
+        'Health':            { color: '#FB7185', bg: 'rgba(251, 113, 133, 0.14)', icon: 'heart-pulse' },
+        'Entertainment':     { color: '#C084FC', bg: 'rgba(192, 132, 252, 0.14)', icon: 'film' },
+        'Education':         { color: '#2DD4BF', bg: 'rgba(45, 212, 191, 0.14)', icon: 'book-open' },
+        'Other':             { color: '#94A3B8', bg: 'rgba(148, 163, 184, 0.14)', icon: 'tag' }
       };
 
-      const PAYMENT_COLORS = {
-        'UPI': '#10B981',
-        'Credit Card': '#6366F1',
-        'Debit Card': '#06B6D4',
-        'Cash': '#F59E0B',
-        'Bank Transfer': '#A855F7'
-      };
+      // Free Smart AI Keyword Classifier (Indian + Global terms)
+      const AI_CATEGORY_RULES = [
+        { cat: 'Food & Dining', words: ['swiggy', 'zomato', 'food', 'dinner', 'lunch', 'breakfast', 'coffee', 'chai', 'tea', 'cafe', 'pizza', 'burger', 'biryani', 'restaurant', 'hotel', 'snack', 'snacks', 'canteen', 'samosa', 'maggi', 'bakery', 'cake', 'ice cream', 'meal', 'eat', 'dominos', 'kfc', 'mcdonald', 'starbucks', 'tiffin', 'mess', 'dosa', 'momos', 'rolls', 'juice', 'drink'] },
+        { cat: 'Groceries', words: ['grocery', 'groceries', 'blinkit', 'zepto', 'instamart', 'bigbasket', 'dmart', 'reliance fresh', 'milk', 'veggies', 'vegetable', 'vegetables', 'fruit', 'fruits', 'sabzi', 'kirana', 'supermarket', 'bread', 'eggs', 'rice', 'atta', 'oil', 'paneer', 'rashan', 'ration', 'pantry'] },
+        { cat: 'Transport', words: ['uber', 'ola', 'rapido', 'auto', 'cab', 'taxi', 'metro', 'bus', 'train', 'irctc', 'flight', 'petrol', 'diesel', 'fuel', 'gas', 'parking', 'toll', 'fastag', 'bike', 'car', 'commute', 'travel', 'ticket', 'rickshaw', 'flight'] },
+        { cat: 'Bills & Utilities', words: ['electricity', 'electric', 'power', 'water', 'wifi', 'broadband', 'internet', 'jio', 'airtel', 'vi', 'bsnl', 'recharge', 'mobile', 'phone', 'bill', 'cylinder', 'lpg', 'gas bill', 'dth', 'postpaid', 'prepaid', 'utility', 'utilities', 'fiber'] },
+        { cat: 'Housing & Rent', words: ['rent', 'pg', 'hostel', 'flat', 'apartment', 'house', 'maintenance', 'society', 'maid', 'cook', 'cleaning', 'furniture', 'repair', 'plumber', 'electrician', 'deposit', 'room'] },
+        { cat: 'Shopping', words: ['amazon', 'flipkart', 'myntra', 'ajio', 'meesho', 'nykaa', 'zara', 'h&m', 'shoes', 'shirt', 'jeans', 'clothes', 'clothing', 'dress', 'watch', 'bag', 'headphones', 'earbuds', 'charger', 'laptop', 'gadget', 'gift', 'shop', 'shopping', 'mall', 'decathlon'] },
+        { cat: 'Health', words: ['doctor', 'hospital', 'clinic', 'medicine', 'medical', 'pharmacy', 'apollo', '1mg', 'pharmeasy', 'checkup', 'test', 'lab', 'dentist', 'gym', 'fitness', 'protein', 'vitamin', 'health', 'tablet', 'therapy'] },
+        { cat: 'Entertainment', words: ['movie', 'cinema', 'pvr', 'inox', 'bookmyshow', 'netflix', 'spotify', 'prime', 'hotstar', 'youtube', 'game', 'gaming', 'concert', 'party', 'club', 'outing', 'trip', 'bowling', 'subscription', 'ott'] },
+        { cat: 'Education', words: ['book', 'books', 'course', 'udemy', 'coursera', 'fees', 'tuition', 'college', 'school', 'exam', 'stationery', 'notebook', 'pen', 'print', 'xerox', 'photocopy', 'coaching', 'study'] }
+      ];
+
+      function classifyExpenseText(text) {
+        const lower = String(text || '').toLowerCase();
+        if (!lower.trim()) return 'Other';
+        let bestCat = 'Other';
+        let bestScore = 0;
+        for (const rule of AI_CATEGORY_RULES) {
+          let score = 0;
+          for (const w of rule.words) {
+            if (lower.includes(w)) {
+              score += w.includes(' ') ? 3 : 2;
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestCat = rule.cat;
+          }
+        }
+        return bestCat;
+      }
 
       function getTodayISO() {
         const d = new Date();
@@ -535,34 +662,31 @@
         expenses: [],
         currency: 'INR',
         monthlyBudget: 25000,
+        geminiApiKey: '',
         activeTab: 'dashboard',
         period: 'month',
         search: '',
         filterCategory: 'all',
-        filterPayment: 'all',
         sortBy: 'date-desc',
-        editingId: null
+        editingId: null,
+        lastAiSummary: null
       };
 
-      const charts = {
-        dashboardDoughnut: null,
-        trendBar: null,
-        reportCategory: null,
-        paymentMethod: null
-      };
+      const charts = { dashboardDoughnut: null, trendBar: null, reportCategory: null };
 
       function loadState() {
         try {
-          const savedSettings = localStorage.getItem(SETTINGS_KEY);
-          if (savedSettings) {
-            const p = JSON.parse(savedSettings);
+          const s = localStorage.getItem(SETTINGS_KEY);
+          if (s) {
+            const p = JSON.parse(s);
             if (p.currency && CURRENCIES[p.currency]) state.currency = p.currency;
             if (typeof p.monthlyBudget === 'number' && p.monthlyBudget > 0) state.monthlyBudget = p.monthlyBudget;
+            if (typeof p.geminiApiKey === 'string') state.geminiApiKey = p.geminiApiKey;
           }
-          const savedExpenses = localStorage.getItem(STORAGE_KEY);
-          if (savedExpenses) {
-            const pExp = JSON.parse(savedExpenses);
-            if (Array.isArray(pExp)) state.expenses = pExp;
+          const e = localStorage.getItem(STORAGE_KEY);
+          if (e) {
+            const parsed = JSON.parse(e);
+            if (Array.isArray(parsed)) state.expenses = parsed;
           }
         } catch (err) {
           state.expenses = [];
@@ -574,10 +698,11 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.expenses));
           localStorage.setItem(SETTINGS_KEY, JSON.stringify({
             currency: state.currency,
-            monthlyBudget: state.monthlyBudget
+            monthlyBudget: state.monthlyBudget,
+            geminiApiKey: state.geminiApiKey
           }));
         } catch (err) {
-          // Ignore sandbox storage errors
+          // Ignore storage restrictions
         }
       }
 
@@ -596,9 +721,7 @@
         const p = iso.split('-');
         if (p.length !== 3) return iso;
         return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric'
+          month: 'short', day: 'numeric', year: 'numeric'
         });
       }
 
@@ -615,13 +738,12 @@
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
         const cls = type === 'danger'
-          ? 'border-rose-500/40 bg-slate-900/95 text-rose-200'
-          : 'border-emerald-500/40 bg-slate-900/95 text-emerald-200';
-        toast.className = `pointer-events-auto flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-xl backdrop-blur-md animate-fade-in ${cls}`;
+          ? 'border-rose-500/35 bg-surfaceElev text-rose-200'
+          : 'border-emerald-500/35 bg-surfaceElev text-emerald-200';
+        toast.className = `pointer-events-auto modal-pop flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-2xl ${cls}`;
         const span = document.createElement('span');
         span.textContent = message;
         toast.appendChild(span);
-
         if (typeof undoCb === 'function') {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -630,9 +752,8 @@
           btn.addEventListener('click', () => { undoCb(); toast.remove(); });
           toast.appendChild(btn);
         }
-
         container.appendChild(toast);
-        setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3800);
+        setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3600);
       }
 
       function getPeriodExpenses() {
@@ -658,40 +779,202 @@
         let total = 0;
         list.forEach((e) => {
           const amt = Number(e.amount) || 0;
+          const cat = e.category || classifyExpenseText(e.text);
           total += amt;
-          if (!map[e.category]) map[e.category] = { category: e.category, total: 0, count: 0 };
-          map[e.category].total += amt;
-          map[e.category].count += 1;
+          if (!map[cat]) map[cat] = { category: cat, total: 0, count: 0 };
+          map[cat].total += amt;
+          map[cat].count += 1;
         });
         const rows = Object.values(map).sort((a, b) => b.total - a.total);
         rows.forEach((r) => { r.pct = total > 0 ? (r.total / total) * 100 : 0; });
         return { rows, total };
       }
 
-      function aggregateByPayment(list) {
-        const map = {};
-        let total = 0;
-        list.forEach((e) => {
-          const amt = Number(e.amount) || 0;
-          total += amt;
-          const k = e.payment || 'Other';
-          if (!map[k]) map[k] = { method: k, total: 0, count: 0 };
-          map[k].total += amt;
-          map[k].count += 1;
+      // Built-in 100% Free Smart AI Report Generator
+      function buildLocalAiReport(periodList) {
+        if (periodList.length === 0) {
+          return {
+            headline: 'No expenses to analyze yet.',
+            summary: 'Add a few expenses with amount, date, and a short note. Your AI report will automatically group where your money goes, estimate your monthly pace, and highlight saving opportunities.',
+            insights: []
+          };
+        }
+
+        const { rows, total } = aggregateByCategory(periodList);
+        const topCat = rows[0];
+        const sortedByAmt = [...periodList].sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+        const biggest = sortedByAmt[0];
+        const uniqueDates = new Set(periodList.map((e) => e.date)).size || 1;
+        const avgPerActiveDay = total / uniqueDates;
+        const avgPerItem = total / periodList.length;
+
+        const now = new Date();
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const dayOfMonth = Math.max(1, now.getDate());
+        const monthSpend = state.expenses.reduce((sum, item) => {
+          const p = (item.date || '').split('-');
+          if (p.length !== 3) return sum;
+          if (Number(p[0]) === now.getFullYear() && Number(p[1]) - 1 === now.getMonth()) {
+            return sum + (Number(item.amount) || 0);
+          }
+          return sum;
+        }, 0);
+        const projectedMonth = (monthSpend / dayOfMonth) * daysInMonth;
+        const budgetPct = state.monthlyBudget > 0 ? Math.round((monthSpend / state.monthlyBudget) * 100) : 0;
+
+        let headline = `${topCat.category} leads your spending at ${topCat.pct.toFixed(0)}% (${formatMoney(topCat.total)}).`;
+        let summary = `Across ${periodList.length} ${periodList.length === 1 ? 'expense' : 'expenses'}, you've spent ${formatMoney(total)} (averaging ${formatMoney(avgPerItem)} per entry). `;
+
+        if (rows.length >= 2) {
+          summary += `Your top two areas are ${rows[0].category} (${rows[0].pct.toFixed(0)}%) and ${rows[1].category} (${rows[1].pct.toFixed(0)}%), making up ${(rows[0].pct + rows[1].pct).toFixed(0)}% of your total outflow.`;
+        } else {
+          summary += `All recorded spending so far falls under ${topCat.category}.`;
+        }
+
+        const insights = [];
+
+        // Insight 1: Budget pace
+        if (budgetPct >= 100) {
+          insights.push({
+            icon: 'alert-circle',
+            tone: 'text-rose-400',
+            title: 'Over Monthly Budget',
+            body: `You've used ${budgetPct}% of your ${formatMoney(state.monthlyBudget)} monthly limit. Pause discretionary ${topCat.category.toLowerCase()} purchases to stabilize.`
+          });
+        } else if (projectedMonth > state.monthlyBudget && monthSpend > 0) {
+          insights.push({
+            icon: 'trending-up',
+            tone: 'text-amber-400',
+            title: 'Monthly Pace Watch',
+            body: `At your current pace (${formatMoney(monthSpend / dayOfMonth)}/day), this month could reach ~${formatMoney(Math.round(projectedMonth))}, above your ${formatMoney(state.monthlyBudget)} target.`
+          });
+        } else {
+          insights.push({
+            icon: 'check-circle-2',
+            tone: 'text-emerald-400',
+            title: 'Healthy Budget Pace',
+            body: `You've used ${budgetPct}% of your ${formatMoney(state.monthlyBudget)} monthly budget, leaving ${formatMoney(Math.max(0, state.monthlyBudget - monthSpend))} available.`
+          });
+        }
+
+        // Insight 2: Biggest single outflow
+        insights.push({
+          icon: 'zap',
+          tone: 'text-sky-400',
+          title: 'Largest Single Expense',
+          body: `"${biggest.text}" cost ${formatMoney(biggest.amount)} on ${formatDateLabel(biggest.date)} — ${((biggest.amount / total) * 100).toFixed(0)}% of this period's total.`
         });
-        const rows = Object.values(map).sort((a, b) => b.total - a.total);
-        rows.forEach((r) => { r.pct = total > 0 ? (r.total / total) * 100 : 0; });
-        return { rows, total };
+
+        // Insight 3: Actionable saving tip
+        const save15 = topCat.total * 0.15;
+        insights.push({
+          icon: 'sparkles',
+          tone: 'text-emerald-400',
+          title: 'Smart Saving Opportunity',
+          body: `Trimming ${topCat.category} by 15% would save ${formatMoney(Math.round(save15))} in this period. Active-day spend averages ${formatMoney(Math.round(avgPerActiveDay))}.`
+        });
+
+        return { headline, summary, insights };
+      }
+
+      // Optional Free Gemini API (Google AI Studio) with instant fallback to Built-in Free AI
+      async function runAiReport(animate = true) {
+        const periodList = getPeriodExpenses();
+        const loadingEl = document.getElementById('aiLoadingState');
+        const outEl = document.getElementById('aiReportOutput');
+        const engineLabel = document.getElementById('aiEngineLabel');
+
+        engineLabel.textContent = state.geminiApiKey
+          ? 'Gemini Free API (with Offline AI fallback)'
+          : 'Smart On-Device AI • 100% Free & Private';
+
+        if (animate && periodList.length > 0) {
+          loadingEl.classList.remove('hidden');
+          outEl.classList.add('hidden');
+          await new Promise((r) => setTimeout(r, 380));
+        }
+
+        const localReport = buildLocalAiReport(periodList);
+        let finalReport = localReport;
+
+        if (state.geminiApiKey && periodList.length > 0) {
+          try {
+            const compactItems = periodList.slice(0, 40).map((e) => `${e.date}: ${formatMoney(e.amount)} - ${e.text} [${e.category}]`).join('\n');
+            const prompt = `Analyze these personal expenses (currency: ${state.currency}, monthly budget: ${state.monthlyBudget}). Return ONLY valid JSON with keys: "headline" (1 short sentence), "summary" (2 concise sentences on where money goes), and "insights" (array of 3 objects with "title" and "body", each 1 concise actionable sentence).\n\nExpenses:\n${compactItems}`;
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: 'application/json' }
+              })
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (rawText) {
+                const parsed = JSON.parse(rawText);
+                if (parsed.headline && parsed.summary && Array.isArray(parsed.insights)) {
+                  finalReport = {
+                    headline: parsed.headline,
+                    summary: parsed.summary,
+                    insights: parsed.insights.slice(0, 3).map((ins, i) => ({
+                      icon: i === 0 ? 'trending-up' : i === 1 ? 'zap' : 'sparkles',
+                      tone: i === 0 ? 'text-sky-400' : i === 1 ? 'text-amber-400' : 'text-emerald-400',
+                      title: ins.title || 'AI Insight',
+                      body: ins.body || ''
+                    }))
+                  };
+                }
+              }
+            }
+          } catch (err) {
+            // Seamlessly fall back to built-in free AI
+          }
+        }
+
+        loadingEl.classList.add('hidden');
+        outEl.classList.remove('hidden');
+
+        if (finalReport.insights.length === 0) {
+          outEl.innerHTML = `
+            <div class="rounded-xl bg-obsidian/70 border border-white/[0.06] p-4 text-xs text-slate-400 leading-relaxed">
+              <p class="font-medium text-slate-200 mb-1">${escapeHtml(finalReport.headline)}</p>
+              <p>${escapeHtml(finalReport.summary)}</p>
+            </div>
+          `;
+        } else {
+          outEl.innerHTML = `
+            <div class="rounded-xl bg-obsidian/80 border border-white/[0.07] p-4 row-enter">
+              <p class="text-sm font-semibold text-white">${escapeHtml(finalReport.headline)}</p>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(finalReport.summary)}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${finalReport.insights.map((ins, idx) => `
+                <div class="rounded-xl bg-surfaceElev/70 border border-white/[0.06] p-3.5 row-enter" style="animation-delay:${idx * 65}ms">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <i data-lucide="${ins.icon}" class="h-3.5 w-3.5 ${ins.tone}"></i>
+                    <span class="text-xs font-semibold text-white">${escapeHtml(ins.title)}</span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(ins.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        if (window.lucide) window.lucide.createIcons();
       }
 
       function renderKPIs(periodList) {
-        const { rows: catRows, total } = aggregateByCategory(periodList);
+        const { rows, total } = aggregateByCategory(periodList);
         const count = periodList.length;
-        const avg = count > 0 ? total / count : 0;
+        const uniqueDates = new Set(periodList.map((e) => e.date)).size;
+        const dailyAvg = uniqueDates > 0 ? total / uniqueDates : 0;
         const highest = count > 0 ? Math.max(...periodList.map((e) => Number(e.amount) || 0)) : 0;
 
         document.getElementById('kpiTotalSpent').textContent = formatMoney(total);
-        document.getElementById('kpiTotalMeta').textContent = `${count} recorded`;
+        document.getElementById('kpiTotalMeta').textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
 
         const now = new Date();
         const monthSpend = state.expenses.reduce((sum, item) => {
@@ -704,40 +987,30 @@
         }, 0);
 
         const budget = state.monthlyBudget > 0 ? state.monthlyBudget : 1;
-        const usedPct = Math.round((monthSpend / budget) * 100);
-        const remaining = state.monthlyBudget - monthSpend;
+        const pct = Math.round((monthSpend / budget) * 100);
+        const rem = state.monthlyBudget - monthSpend;
         const remEl = document.getElementById('kpiBudgetRemaining');
         const pctEl = document.getElementById('kpiBudgetPct');
         const barEl = document.getElementById('kpiBudgetBar');
 
-        remEl.textContent = (remaining < 0 ? '-' : '') + formatMoney(Math.abs(remaining));
-        remEl.className = remaining < 0
-          ? 'text-xl sm:text-2xl font-bold text-rose-400 tracking-tight truncate'
-          : 'text-xl sm:text-2xl font-bold text-white tracking-tight truncate';
-        pctEl.textContent = `${usedPct}% of ${formatMoney(state.monthlyBudget)}`;
-        barEl.style.width = `${Math.min(usedPct, 100)}%`;
+        remEl.textContent = (rem < 0 ? '-' : '') + formatMoney(Math.abs(rem));
+        remEl.className = rem < 0
+          ? 'mt-2 text-xl sm:text-2xl font-semibold text-rose-400 tracking-tight truncate'
+          : 'mt-2 text-xl sm:text-2xl font-semibold text-white tracking-tight truncate';
+        pctEl.textContent = `${pct}% of ${formatMoney(state.monthlyBudget)}`;
+        barEl.style.width = `${Math.min(pct, 100)}%`;
+        barEl.className = `bar-fill h-full rounded-full ${pct >= 100 ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-500' : 'bg-emerald-500'}`;
 
-        if (usedPct >= 100) {
-          barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
-          pctEl.className = 'mt-1 text-[11px] text-rose-400';
-        } else if (usedPct >= 80) {
-          barEl.className = 'h-full rounded-full bg-amber-500 transition-all duration-300';
-          pctEl.className = 'mt-1 text-[11px] text-amber-400';
-        } else {
-          barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
-          pctEl.className = 'mt-1 text-[11px] text-emerald-400';
-        }
-
-        if (catRows.length > 0) {
-          document.getElementById('kpiTopCategory').textContent = catRows[0].category;
-          document.getElementById('kpiTopCategoryMeta').textContent = `${formatMoney(catRows[0].total)} (${catRows[0].pct.toFixed(0)}%)`;
+        if (rows.length > 0) {
+          document.getElementById('kpiTopCategory').textContent = rows[0].category;
+          document.getElementById('kpiTopCategoryMeta').textContent = `${formatMoney(rows[0].total)} (${rows[0].pct.toFixed(0)}%)`;
         } else {
           document.getElementById('kpiTopCategory').textContent = '—';
-          document.getElementById('kpiTopCategoryMeta').textContent = 'No expenses yet';
+          document.getElementById('kpiTopCategoryMeta').textContent = 'Auto-detected by AI';
         }
 
-        document.getElementById('kpiAvgExpense').textContent = formatMoney(avg);
-        document.getElementById('kpiHighestMeta').textContent = `Max: ${formatMoney(highest)}`;
+        document.getElementById('kpiDailyAvg').textContent = formatMoney(dailyAvg);
+        document.getElementById('kpiHighestMeta').textContent = `Highest: ${formatMoney(highest)}`;
       }
 
       function renderDashboardBreakdown(periodList) {
@@ -745,14 +1018,11 @@
         const emptyEl = document.getElementById('dashboardChartEmpty');
         const barsEl = document.getElementById('dashboardCategoryBars');
 
-        if (charts.dashboardDoughnut) {
-          charts.dashboardDoughnut.destroy();
-          charts.dashboardDoughnut = null;
-        }
+        if (charts.dashboardDoughnut) { charts.dashboardDoughnut.destroy(); charts.dashboardDoughnut = null; }
 
         if (rows.length === 0) {
           emptyEl.classList.remove('hidden');
-          barsEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Category totals will appear here as you add expenses.</p>';
+          barsEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">AI will group your categories here automatically.</p>';
           return;
         }
 
@@ -764,18 +1034,22 @@
             datasets: [{
               data: rows.map((r) => r.total),
               backgroundColor: rows.map((r) => (CATEGORY_META[r.category] || CATEGORY_META.Other).color),
-              borderColor: '#111827',
-              borderWidth: 3
+              borderColor: '#11151E',
+              borderWidth: 3,
+              hoverOffset: 5
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '68%',
+            cutout: '70%',
+            animation: { duration: 550, easing: 'easeOutQuart' },
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#0F172A',
+                backgroundColor: '#090B10',
+                borderColor: 'rgba(255,255,255,0.1)',
+                borderWidth: 1,
                 callbacks: {
                   label: (ctx) => {
                     const r = rows[ctx.dataIndex];
@@ -787,19 +1061,19 @@
           }
         });
 
-        barsEl.innerHTML = rows.map((r) => {
+        barsEl.innerHTML = rows.map((r, idx) => {
           const meta = CATEGORY_META[r.category] || CATEGORY_META.Other;
           return `
-            <div class="space-y-1">
+            <div class="space-y-1.5 row-enter" style="animation-delay:${idx * 45}ms">
               <div class="flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color:${meta.color}"></span>
+                  <span class="h-2 w-2 shrink-0 rounded-full" style="background-color:${meta.color}"></span>
                   <span class="font-medium text-slate-200 truncate">${escapeHtml(r.category)}</span>
                 </div>
-                <span class="font-semibold text-white shrink-0">${formatMoney(r.total)} <span class="text-slate-400 font-normal">(${r.pct.toFixed(0)}%)</span></span>
+                <span class="font-semibold text-white shrink-0">${formatMoney(r.total)} <span class="text-slate-500 font-normal">${r.pct.toFixed(0)}%</span></span>
               </div>
-              <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full rounded-full" style="width:${r.pct.toFixed(1)}%; background-color:${meta.color}"></div>
+              <div class="h-1.5 w-full rounded-full bg-slate-800/80 overflow-hidden">
+                <div class="bar-fill h-full rounded-full" style="width:${r.pct.toFixed(1)}%; background-color:${meta.color}"></div>
               </div>
             </div>
           `;
@@ -807,26 +1081,26 @@
       }
 
       function renderExpenseRowsHtml(list) {
-        return list.map((item) => {
-          const meta = CATEGORY_META[item.category] || CATEGORY_META.Other;
+        return list.map((item, idx) => {
+          const cat = item.category || classifyExpenseText(item.text);
+          const meta = CATEGORY_META[cat] || CATEGORY_META.Other;
           return `
-            <div class="flex items-center justify-between gap-3 py-3">
+            <div class="flex items-center justify-between gap-3 py-3 row-enter" style="animation-delay:${Math.min(idx * 35, 250)}ms">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background-color:${meta.bg}; color:${meta.color}">
                   <i data-lucide="${meta.icon}" class="h-4 w-4"></i>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-sm font-medium text-white truncate">${escapeHtml(item.name)}</p>
-                  <p class="text-xs text-slate-400 mt-0.5 truncate">${escapeHtml(item.category)} • ${escapeHtml(item.payment)} • ${formatDateLabel(item.date)}</p>
-                  ${item.note ? `<p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.note)}</p>` : ''}
+                  <p class="text-sm font-medium text-white truncate">${escapeHtml(item.text)}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(cat)} • ${formatDateLabel(item.date)}</p>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-sm font-semibold text-white mr-1">${formatMoney(item.amount)}</span>
-                <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-indigo-300" title="Edit">
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-sm font-semibold text-white mr-1.5">${formatMoney(item.amount)}</span>
+                <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1.5 text-slate-500 hover:bg-surfaceElev hover:text-white transition" title="Edit">
                   <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
                 </button>
-                <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-rose-400" title="Delete">
+                <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1.5 text-slate-500 hover:bg-surfaceElev hover:text-rose-400 transition" title="Delete">
                   <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
                 </button>
               </div>
@@ -839,15 +1113,14 @@
         const el = document.getElementById('recentExpensesList');
         const sorted = [...periodList].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 6);
         if (sorted.length === 0) {
-          el.innerHTML = '<p class="py-8 text-center text-xs text-slate-500">No expenses recorded yet. Add your first expense to get started.</p>';
+          el.innerHTML = '<p class="py-8 text-center text-xs text-slate-500">No expenses yet. Add your first one above.</p>';
           return;
         }
         el.innerHTML = renderExpenseRowsHtml(sorted);
       }
 
-      function renderReports(periodList) {
-        const { rows: catRows } = aggregateByCategory(periodList);
-        const { rows: payRows } = aggregateByPayment(periodList);
+      function renderReportsCharts(periodList) {
+        const { rows } = aggregateByCategory(periodList);
 
         if (charts.trendBar) { charts.trendBar.destroy(); charts.trendBar = null; }
         const trendEmpty = document.getElementById('trendChartEmpty');
@@ -867,18 +1140,20 @@
               }),
               datasets: [{
                 data: dates.map((d) => byDate[d]),
-                backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                backgroundColor: '#10B981',
+                hoverBackgroundColor: '#34D399',
                 borderRadius: 6,
-                maxBarThickness: 32
+                maxBarThickness: 28
               }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
+              animation: { duration: 500, easing: 'easeOutQuart' },
               plugins: { legend: { display: false } },
               scales: {
-                x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } },
-                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94A3B8', font: { size: 11 }, callback: (v) => formatMoney(v) } }
+                x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 11 } } },
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748B', font: { size: 11 }, callback: (v) => formatMoney(v) } }
               }
             }
           });
@@ -886,122 +1161,66 @@
 
         if (charts.reportCategory) { charts.reportCategory.destroy(); charts.reportCategory = null; }
         const repEmpty = document.getElementById('reportCatChartEmpty');
-        if (catRows.length === 0) {
+        if (rows.length === 0) {
           repEmpty.classList.remove('hidden');
         } else {
           repEmpty.classList.add('hidden');
           charts.reportCategory = new Chart(document.getElementById('reportCategoryChart'), {
             type: 'doughnut',
             data: {
-              labels: catRows.map((r) => r.category),
+              labels: rows.map((r) => r.category),
               datasets: [{
-                data: catRows.map((r) => r.total),
-                backgroundColor: catRows.map((r) => (CATEGORY_META[r.category] || CATEGORY_META.Other).color),
-                borderColor: '#111827',
+                data: rows.map((r) => r.total),
+                backgroundColor: rows.map((r) => (CATEGORY_META[r.category] || CATEGORY_META.Other).color),
+                borderColor: '#11151E',
                 borderWidth: 3
               }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              cutout: '62%',
+              cutout: '66%',
+              animation: { duration: 550, easing: 'easeOutQuart' },
               plugins: {
-                legend: { position: 'bottom', labels: { color: '#CBD5E1', boxWidth: 10, padding: 10, font: { size: 11 } } }
+                legend: { position: 'bottom', labels: { color: '#94A3B8', boxWidth: 8, padding: 12, font: { size: 11 } } }
               }
             }
           });
         }
 
         const tbody = document.getElementById('categoryReportTableBody');
-        if (catRows.length === 0) {
+        if (rows.length === 0) {
           tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-xs text-slate-500">No expenses recorded yet.</td></tr>';
         } else {
-          tbody.innerHTML = catRows.map((r) => {
+          tbody.innerHTML = rows.map((r) => {
             const meta = CATEGORY_META[r.category] || CATEGORY_META.Other;
             return `
-              <tr>
+              <tr class="hover:bg-white/[0.02] transition">
                 <td class="py-3 pr-3 font-medium text-slate-200">
-                  <span class="inline-block h-2.5 w-2.5 rounded-full mr-2" style="background-color:${meta.color}"></span>${escapeHtml(r.category)}
+                  <span class="inline-block h-2 w-2 rounded-full mr-2" style="background-color:${meta.color}"></span>${escapeHtml(r.category)}
                 </td>
                 <td class="py-3 px-3 text-right text-slate-400">${r.count}</td>
                 <td class="py-3 px-3 text-right font-semibold text-white">${formatMoney(r.total)}</td>
                 <td class="py-3 pl-3">
                   <div class="flex items-center gap-2">
                     <div class="h-1.5 flex-1 rounded-full bg-slate-800 overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${r.pct.toFixed(1)}%; background-color:${meta.color}"></div>
+                      <div class="bar-fill h-full rounded-full" style="width:${r.pct.toFixed(1)}%; background-color:${meta.color}"></div>
                     </div>
-                    <span class="text-xs text-slate-300 w-10 text-right">${r.pct.toFixed(0)}%</span>
+                    <span class="text-xs text-slate-400 w-9 text-right">${r.pct.toFixed(0)}%</span>
                   </div>
                 </td>
               </tr>
             `;
           }).join('');
         }
-
-        if (charts.paymentMethod) { charts.paymentMethod.destroy(); charts.paymentMethod = null; }
-        const payEmpty = document.getElementById('paymentChartEmpty');
-        const payList = document.getElementById('paymentMethodList');
-        if (payRows.length === 0) {
-          payEmpty.classList.remove('hidden');
-          payList.innerHTML = '';
-        } else {
-          payEmpty.classList.add('hidden');
-          charts.paymentMethod = new Chart(document.getElementById('paymentMethodChart'), {
-            type: 'bar',
-            data: {
-              labels: payRows.map((r) => r.method),
-              datasets: [{
-                data: payRows.map((r) => r.total),
-                backgroundColor: payRows.map((r) => PAYMENT_COLORS[r.method] || '#94A3B8'),
-                borderRadius: 6,
-                maxBarThickness: 26
-              }]
-            },
-            options: {
-              indexAxis: 'y',
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { display: false } },
-              scales: {
-                x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94A3B8', font: { size: 11 }, callback: (v) => formatMoney(v) } },
-                y: { grid: { display: false }, ticks: { color: '#CBD5E1', font: { size: 11 } } }
-              }
-            }
-          });
-          payList.innerHTML = payRows.map((r) => `
-            <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-0">
-              <span class="text-slate-300">${escapeHtml(r.method)} (${r.count})</span>
-              <span class="font-semibold text-white">${formatMoney(r.total)} <span class="text-slate-400 font-normal">(${r.pct.toFixed(0)}%)</span></span>
-            </div>
-          `).join('');
-        }
-
-        const topEl = document.getElementById('topExpensesList');
-        const top5 = [...periodList].sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0)).slice(0, 5);
-        if (top5.length === 0) {
-          topEl.innerHTML = '<p class="py-8 text-center text-xs text-slate-500">No expenses to rank yet.</p>';
-        } else {
-          topEl.innerHTML = top5.map((item, idx) => `
-            <div class="flex items-center justify-between rounded-xl border border-white/5 bg-slate-900/60 p-3">
-              <div class="min-w-0">
-                <p class="text-sm font-medium text-white truncate">#${idx + 1} ${escapeHtml(item.name)}</p>
-                <p class="text-[11px] text-slate-400">${escapeHtml(item.category)} • ${formatDateLabel(item.date)}</p>
-              </div>
-              <span class="text-sm font-bold text-white shrink-0 ml-2">${formatMoney(item.amount)}</span>
-            </div>
-          `).join('');
-        }
       }
 
       function renderTransactions(periodList) {
         const q = state.search.trim().toLowerCase();
         const filtered = periodList.filter((item) => {
-          if (state.filterCategory !== 'all' && item.category !== state.filterCategory) return false;
-          if (state.filterPayment !== 'all' && item.payment !== state.filterPayment) return false;
-          if (q) {
-            const hay = `${item.name} ${item.note || ''} ${item.category} ${item.payment}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
+          const cat = item.category || classifyExpenseText(item.text);
+          if (state.filterCategory !== 'all' && cat !== state.filterCategory) return false;
+          if (q && !`${item.text} ${cat}`.toLowerCase().includes(q)) return false;
           return true;
         }).sort((a, b) => {
           if (state.sortBy === 'date-desc') return (b.date || '').localeCompare(a.date || '');
@@ -1032,7 +1251,10 @@
         renderDashboardBreakdown(periodList);
         renderRecent(periodList);
         renderTransactions(periodList);
-        if (state.activeTab === 'reports') renderReports(periodList);
+        if (state.activeTab === 'reports') {
+          renderReportsCharts(periodList);
+          runAiReport(false);
+        }
 
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
@@ -1049,32 +1271,30 @@
         const breakCard = document.getElementById('dashboardBreakdownCard');
         const recentCard = document.getElementById('recentExpensesCard');
 
-        dashSection.classList.add('hidden');
-        repSection.classList.add('hidden');
-        txSection.classList.add('hidden');
+        [dashSection, repSection, txSection].forEach((s) => s.classList.add('hidden'));
 
         if (tab === 'dashboard') {
           dashSection.classList.remove('hidden');
           kpiSection.classList.remove('hidden');
-          addCard.className = 'md:col-span-5 glass-card rounded-2xl p-5 hidden md:block';
+          addCard.className = 'md:col-span-5 card-flat rounded-2xl p-5 hidden md:block';
           breakCard.classList.remove('hidden');
           recentCard.classList.remove('hidden');
-          document.getElementById('viewTitle').textContent = 'Spending Overview';
+          document.getElementById('viewTitle').textContent = 'Overview';
         } else if (tab === 'add') {
           dashSection.classList.remove('hidden');
           kpiSection.classList.add('hidden');
-          addCard.className = 'md:col-span-5 glass-card rounded-2xl p-5 block';
+          addCard.className = 'md:col-span-5 card-flat rounded-2xl p-5 block';
           breakCard.classList.add('hidden');
           recentCard.classList.add('hidden');
           document.getElementById('viewTitle').textContent = state.editingId ? 'Edit Expense' : 'Add Expense';
         } else if (tab === 'reports') {
           repSection.classList.remove('hidden');
           kpiSection.classList.remove('hidden');
-          document.getElementById('viewTitle').textContent = 'Spending Reports';
+          document.getElementById('viewTitle').textContent = 'AI Report';
         } else if (tab === 'transactions') {
           txSection.classList.remove('hidden');
           kpiSection.classList.add('hidden');
-          document.getElementById('viewTitle').textContent = 'Expense History';
+          document.getElementById('viewTitle').textContent = 'History';
         }
 
         document.querySelectorAll('.tab-btn').forEach((b) => {
@@ -1092,9 +1312,10 @@
         document.getElementById('editExpenseId').value = '';
         document.getElementById('expenseForm').reset();
         document.getElementById('expenseDate').value = getTodayISO();
-        document.getElementById('formHeading').textContent = 'Add New Expense';
+        document.getElementById('formHeading').textContent = 'Quick Add Expense';
         document.getElementById('submitBtnText').textContent = 'Add Expense';
         document.getElementById('cancelEditBtn').classList.add('hidden');
+        document.getElementById('liveCategoryPreview').classList.add('opacity-0');
       }
 
       function startEdit(id) {
@@ -1102,17 +1323,14 @@
         if (!item) return;
         state.editingId = id;
         document.getElementById('editExpenseId').value = id;
-        document.getElementById('expenseName').value = item.name;
         document.getElementById('expenseAmount').value = item.amount;
         document.getElementById('expenseDate').value = item.date;
-        document.getElementById('expenseCategory').value = item.category;
-        document.getElementById('expensePayment').value = item.payment;
-        document.getElementById('expenseNote').value = item.note || '';
+        document.getElementById('expenseText').value = item.text;
         document.getElementById('formHeading').textContent = 'Edit Expense';
         document.getElementById('submitBtnText').textContent = 'Update Expense';
         document.getElementById('cancelEditBtn').classList.remove('hidden');
         switchTab(window.innerWidth < 768 ? 'add' : 'dashboard');
-        document.getElementById('expenseName').focus();
+        document.getElementById('expenseAmount').focus();
       }
 
       function deleteExpense(id) {
@@ -1123,7 +1341,7 @@
         if (state.editingId === id) resetForm();
         saveState();
         renderAll();
-        showToast(`Deleted "${removed.name}"`, 'danger', () => {
+        showToast('Expense removed', 'danger', () => {
           state.expenses.splice(idx, 0, removed);
           saveState();
           renderAll();
@@ -1139,25 +1357,23 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pulsespend-expenses-${getTodayISO()}.json`;
+        a.download = `pulsespend-backup-${getTodayISO()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Saved expenses JSON file.');
+        showToast('JSON backup saved.');
       }
 
       function exportCSV() {
         const list = getPeriodExpenses();
         if (list.length === 0) { showToast('No expenses to export.', 'danger'); return; }
-        const headers = ['Date', 'Expense Name', 'Category', 'Payment Method', 'Amount (' + state.currency + ')', 'Note'];
+        const headers = ['Date', 'Description', 'AI Category', 'Amount (' + state.currency + ')'];
         const rows = list.map((e) => [
           e.date,
-          `"${String(e.name || '').replace(/"/g, '""')}"`,
-          `"${String(e.category || '').replace(/"/g, '""')}"`,
-          `"${String(e.payment || '').replace(/"/g, '""')}"`,
-          Number(e.amount).toFixed(2),
-          `"${String(e.note || '').replace(/"/g, '""')}"`
+          `"${String(e.text || '').replace(/"/g, '""')}"`,
+          `"${String(e.category || 'Other').replace(/"/g, '""')}"`,
+          Number(e.amount).toFixed(2)
         ]);
         const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1169,7 +1385,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('CSV report downloaded.');
+        showToast('CSV downloaded.');
       }
 
       function populateCategoryFilter() {
@@ -1198,7 +1414,7 @@
             state.period = btn.dataset.period;
             document.querySelectorAll('.period-btn').forEach((b) => {
               b.className = b.dataset.period === state.period
-                ? 'period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium bg-indigo-600 text-white shadow-sm transition'
+                ? 'period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white text-obsidian shadow-sm transition'
                 : 'period-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:text-white';
             });
             renderAll();
@@ -1213,6 +1429,20 @@
 
         document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
         document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+        document.getElementById('generateAiReportBtn').addEventListener('click', () => runAiReport(true));
+
+        // Live AI category preview while typing
+        const textEl = document.getElementById('expenseText');
+        const previewEl = document.getElementById('liveCategoryPreview');
+        textEl.addEventListener('input', () => {
+          const val = textEl.value.trim();
+          if (!val) {
+            previewEl.classList.add('opacity-0');
+            return;
+          }
+          previewEl.textContent = 'AI: ' + classifyExpenseText(val);
+          previewEl.classList.remove('opacity-0');
+        });
 
         const importInput = document.getElementById('importJsonInput');
         document.getElementById('importJsonBtn').addEventListener('click', () => importInput.click());
@@ -1223,14 +1453,25 @@
             const parsed = JSON.parse(await file.text());
             const list = Array.isArray(parsed) ? parsed : parsed.expenses;
             if (!Array.isArray(list)) throw new Error('Invalid');
-            state.expenses = list.filter((x) => x && x.name && Number(x.amount) > 0);
+            state.expenses = list
+              .filter((x) => x && Number(x.amount) > 0 && (x.text || x.name))
+              .map((x) => {
+                const desc = x.text || x.name;
+                return {
+                  id: x.id || 'exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                  amount: Number(x.amount),
+                  date: x.date || getTodayISO(),
+                  text: String(desc).trim().slice(0, 180),
+                  category: x.category && CATEGORY_META[x.category] ? x.category : classifyExpenseText(desc)
+                };
+              });
             if (parsed.settings) {
               if (CURRENCIES[parsed.settings.currency]) state.currency = parsed.settings.currency;
               if (Number(parsed.settings.monthlyBudget) > 0) state.monthlyBudget = Number(parsed.settings.monthlyBudget);
             }
             saveState();
             renderAll();
-            showToast(`Loaded ${state.expenses.length} expenses from JSON.`);
+            showToast(`Loaded ${state.expenses.length} expenses.`);
           } catch (err) {
             showToast('Invalid JSON file.', 'danger');
           } finally {
@@ -1240,28 +1481,27 @@
 
         document.getElementById('expenseForm').addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('expenseName').value.trim();
           const amount = parseFloat(document.getElementById('expenseAmount').value);
           const date = document.getElementById('expenseDate').value || getTodayISO();
-          const category = document.getElementById('expenseCategory').value;
-          const payment = document.getElementById('expensePayment').value;
-          const note = document.getElementById('expenseNote').value.trim();
+          const text = document.getElementById('expenseText').value.trim();
 
-          if (!name || !Number.isFinite(amount) || amount <= 0) {
-            showToast('Enter a valid name and positive amount.', 'danger');
+          if (!text || !Number.isFinite(amount) || amount <= 0) {
+            showToast('Enter amount and description.', 'danger');
             return;
           }
 
+          const category = classifyExpenseText(text);
+
           if (state.editingId) {
             const idx = state.expenses.findIndex((x) => x.id === state.editingId);
-            if (idx !== -1) state.expenses[idx] = { id: state.editingId, name, amount, date, category, payment, note };
-            showToast(`Updated "${name}"`);
+            if (idx !== -1) state.expenses[idx] = { id: state.editingId, amount, date, text, category };
+            showToast(`Updated • AI: ${category}`);
           } else {
             state.expenses.unshift({
               id: 'exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-              name, amount, date, category, payment, note
+              amount, date, text, category
             });
-            showToast(`Added "${name}" (${formatMoney(amount)})`);
+            showToast(`Added ${formatMoney(amount)} • AI: ${category}`);
           }
 
           saveState();
@@ -1291,18 +1531,13 @@
           renderTransactions(getPeriodExpenses());
           if (window.lucide) window.lucide.createIcons();
         });
-        document.getElementById('filterPayment').addEventListener('change', (e) => {
-          state.filterPayment = e.target.value;
-          renderTransactions(getPeriodExpenses());
-          if (window.lucide) window.lucide.createIcons();
-        });
         document.getElementById('sortExpenses').addEventListener('change', (e) => {
           state.sortBy = e.target.value;
           renderTransactions(getPeriodExpenses());
           if (window.lucide) window.lucide.createIcons();
         });
 
-        // Budget modal
+        // Budget Modal
         const budgetModal = document.getElementById('budgetModal');
         document.getElementById('openBudgetModalBtn').addEventListener('click', () => {
           document.getElementById('budgetInput').value = state.monthlyBudget;
@@ -1322,7 +1557,31 @@
           showToast(`Budget set to ${formatMoney(val)}`);
         });
 
-        // Clear modal
+        // AI Mode Modal
+        const aiKeyModal = document.getElementById('aiKeyModal');
+        document.getElementById('openAiKeyModalBtn').addEventListener('click', () => {
+          document.getElementById('geminiKeyInput').value = state.geminiApiKey || '';
+          aiKeyModal.classList.remove('hidden');
+        });
+        document.getElementById('closeAiKeyModalBtn').addEventListener('click', () => aiKeyModal.classList.add('hidden'));
+        aiKeyModal.addEventListener('click', (e) => { if (e.target === aiKeyModal) aiKeyModal.classList.add('hidden'); });
+        document.getElementById('clearAiKeyBtn').addEventListener('click', () => {
+          state.geminiApiKey = '';
+          saveState();
+          aiKeyModal.classList.add('hidden');
+          runAiReport(true);
+          showToast('Using Built-in Free AI.');
+        });
+        document.getElementById('aiKeyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+          saveState();
+          aiKeyModal.classList.add('hidden');
+          runAiReport(true);
+          showToast(state.geminiApiKey ? 'Gemini Free API enabled.' : 'Using Built-in Free AI.');
+        });
+
+        // Clear Modal
         const clearModal = document.getElementById('clearModal');
         document.getElementById('openClearModalBtn').addEventListener('click', () => clearModal.classList.remove('hidden'));
         document.getElementById('cancelClearBtn').addEventListener('click', () => clearModal.classList.add('hidden'));

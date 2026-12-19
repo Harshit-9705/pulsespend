@@ -1,13 +1,13 @@
 {
   "name": "PulseSpend \u2014 Smart Money Manager",
   "short_name": "PulseSpend",
-  "description": "Dark-theme mobile expense tracker with spending reports and JSON backup",
+  "description": "Minimal dark-theme AI expense tracker",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090D16",
-  "theme_color": "#090D16",
+  "background_color": "#090B10",
+  "theme_color": "#090B10",
   "icons": [
     {
       "src": "icon-192.png",
